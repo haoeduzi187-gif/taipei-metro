@@ -45,3 +45,13 @@
 @media(max-width:1100px){.settings{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.settings{grid-template-columns:1fr 1fr}.time-mode-field{grid-column:1/-1}.arrival-preview{grid-column:1/-1}}
+
+/* Official reference artwork: portrait layout; all interaction remains vector-based. */
+#mapWrap{background:#fff;touch-action:pan-y;}
+#mapWrap.is-zoomed{touch-action:none;}
+#metroMap{display:block;width:100%;height:auto;aspect-ratio:782/1210;min-height:0;max-height:1050px;user-select:none;}
+#mapWrap.is-zoomed #metroMap{cursor:grab;}
+#mapWrap.is-zoomed #metroMap.dragging{cursor:grabbing;}
+#metroMap .station:hover .station-core,#metroMap .station:focus-visible .station-core{stroke:#163c33;stroke-width:2.8;}
+#metroMap .map-score{paint-order:normal;stroke:none;font-weight:800;}
+@media(max-width:560px){#metroMap{min-height:0;max-height:none;} .map-panel{min-height:0;}}
