@@ -1,0 +1,60 @@
+[
+  {
+    "month": "2026-01",
+    "passengers": 65425847,
+    "revenue_thousand_twd": 1585064
+  },
+  {
+    "month": "2026-02",
+    "passengers": 53812781,
+    "revenue_thousand_twd": 1324290
+  },
+  {
+    "month": "2026-03",
+    "passengers": 68576347,
+    "revenue_thousand_twd": 1666376
+  },
+  {
+    "month": "2026-04",
+    "passengers": 63594355,
+    "revenue_thousand_twd": 1544930
+  },
+  {
+    "month": "2026-05",
+    "passengers": 66445721,
+    "revenue_thousand_twd": 1616527
+  },
+  {
+    "month": "2026-06",
+    "passengers": 62471614,
+    "revenue_thousand_twd": 1522529
+  },
+  {
+    "month": "2026-07",
+    "passengers": 63465508,
+    "revenue_thousand_twd": 1537087
+  },
+  {
+    "month": "2026-08",
+    "passengers": 64782621,
+    "revenue_thousand_twd": 1571207
+  },
+  {
+    "month": "2026-09",
+    "passengers": 64319630,
+    "revenue_thousand_twd": null,
+    "source": "https://web.metro.taipei/RidershipCounts/c/11509.htm"
+  },
+  {
+    "month": "2026-10",
+    "passengers": 65377305,
+    "revenue_thousand_twd": null,
+    "source": "https://web.metro.taipei/RidershipCounts/c/11510.htm"
+  },
+  {
+    "month": "2026-11",
+    "passengers": 68041605,
+    "revenue_thousand_twd": null,
+    "source": "https://web.metro.taipei/RidershipCounts/c/11511.htm"
+  }
+]

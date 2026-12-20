@@ -1,0 +1,402 @@
+[
+  {
+    "month": "2026-01",
+    "station": "Taipei Main Station",
+    "daily_average": 291657
+  },
+  {
+    "month": "2026-01",
+    "station": "Ximen",
+    "daily_average": 140818
+  },
+  {
+    "month": "2026-01",
+    "station": "Taipei City Hall",
+    "daily_average": 125336
+  },
+  {
+    "month": "2026-01",
+    "station": "Zhongshan",
+    "daily_average": 104468
+  },
+  {
+    "month": "2026-01",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 89219
+  },
+  {
+    "month": "2026-01",
+    "station": "Nanjing Fuxing",
+    "daily_average": 81582
+  },
+  {
+    "month": "2026-01",
+    "station": "Banqiao",
+    "daily_average": 79147
+  },
+  {
+    "month": "2026-01",
+    "station": "Songjiang Nanjing",
+    "daily_average": 73629
+  },
+  {
+    "month": "2026-01",
+    "station": "Xinpu",
+    "daily_average": 72847
+  },
+  {
+    "month": "2026-01",
+    "station": "Zhongxiao Xinsheng",
+    "daily_average": 70655
+  },
+  {
+    "month": "2026-02",
+    "station": "Taipei Main Station",
+    "daily_average": 286822
+  },
+  {
+    "month": "2026-02",
+    "station": "Ximen",
+    "daily_average": 137612
+  },
+  {
+    "month": "2026-02",
+    "station": "Taipei City Hall",
+    "daily_average": 114851
+  },
+  {
+    "month": "2026-02",
+    "station": "Zhongshan",
+    "daily_average": 99988
+  },
+  {
+    "month": "2026-02",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 83402
+  },
+  {
+    "month": "2026-02",
+    "station": "Banqiao",
+    "daily_average": 74808
+  },
+  {
+    "month": "2026-02",
+    "station": "Nanjing Fuxing",
+    "daily_average": 67039
+  },
+  {
+    "month": "2026-02",
+    "station": "Tamsui",
+    "daily_average": 66778
+  },
+  {
+    "month": "2026-02",
+    "station": "Taipei 101/World Trade Center",
+    "daily_average": 64471
+  },
+  {
+    "month": "2026-02",
+    "station": "Xinpu",
+    "daily_average": 64382
+  },
+  {
+    "month": "2026-03",
+    "station": "Taipei Main Station",
+    "daily_average": 307596
+  },
+  {
+    "month": "2026-03",
+    "station": "Ximen",
+    "daily_average": 141498
+  },
+  {
+    "month": "2026-03",
+    "station": "Taipei City Hall",
+    "daily_average": 124837
+  },
+  {
+    "month": "2026-03",
+    "station": "Zhongshan",
+    "daily_average": 106032
+  },
+  {
+    "month": "2026-03",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 88087
+  },
+  {
+    "month": "2026-03",
+    "station": "Nanjing Fuxing",
+    "daily_average": 83387
+  },
+  {
+    "month": "2026-03",
+    "station": "Banqiao",
+    "daily_average": 80732
+  },
+  {
+    "month": "2026-03",
+    "station": "Xinpu",
+    "daily_average": 75945
+  },
+  {
+    "month": "2026-03",
+    "station": "Songjiang Nanjing",
+    "daily_average": 75078
+  },
+  {
+    "month": "2026-03",
+    "station": "Zhongxiao Xinsheng",
+    "daily_average": 73885
+  },
+  {
+    "month": "2026-04",
+    "station": "Taipei Main Station",
+    "daily_average": 301051
+  },
+  {
+    "month": "2026-04",
+    "station": "Ximen",
+    "daily_average": 135175
+  },
+  {
+    "month": "2026-04",
+    "station": "Taipei City Hall",
+    "daily_average": 121567
+  },
+  {
+    "month": "2026-04",
+    "station": "Zhongshan",
+    "daily_average": 103880
+  },
+  {
+    "month": "2026-04",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 87614
+  },
+  {
+    "month": "2026-04",
+    "station": "Nanjing Fuxing",
+    "daily_average": 79705
+  },
+  {
+    "month": "2026-04",
+    "station": "Banqiao",
+    "daily_average": 79339
+  },
+  {
+    "month": "2026-04",
+    "station": "Xinpu",
+    "daily_average": 73336
+  },
+  {
+    "month": "2026-04",
+    "station": "Songjiang Nanjing",
+    "daily_average": 71445
+  },
+  {
+    "month": "2026-04",
+    "station": "Zhongxiao Xinsheng",
+    "daily_average": 71145
+  },
+  {
+    "month": "2026-05",
+    "station": "Taipei Main Station",
+    "daily_average": 303767
+  },
+  {
+    "month": "2026-05",
+    "station": "Ximen",
+    "daily_average": 137611
+  },
+  {
+    "month": "2026-05",
+    "station": "Taipei City Hall",
+    "daily_average": 122346
+  },
+  {
+    "month": "2026-05",
+    "station": "Zhongshan",
+    "daily_average": 106311
+  },
+  {
+    "month": "2026-05",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 87509
+  },
+  {
+    "month": "2026-05",
+    "station": "Banqiao",
+    "daily_average": 80546
+  },
+  {
+    "month": "2026-05",
+    "station": "Nanjing Fuxing",
+    "daily_average": 79372
+  },
+  {
+    "month": "2026-05",
+    "station": "Xinpu",
+    "daily_average": 74205
+  },
+  {
+    "month": "2026-05",
+    "station": "Songjiang Nanjing",
+    "daily_average": 71189
+  },
+  {
+    "month": "2026-05",
+    "station": "Zhongxiao Xinsheng",
+    "daily_average": 70628
+  },
+  {
+    "month": "2026-06",
+    "station": "Taipei Main Station",
+    "daily_average": 292247
+  },
+  {
+    "month": "2026-06",
+    "station": "Ximen",
+    "daily_average": 131716
+  },
+  {
+    "month": "2026-06",
+    "station": "Taipei City Hall",
+    "daily_average": 122704
+  },
+  {
+    "month": "2026-06",
+    "station": "Zhongshan",
+    "daily_average": 102109
+  },
+  {
+    "month": "2026-06",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 86800
+  },
+  {
+    "month": "2026-06",
+    "station": "Nanjing Fuxing",
+    "daily_average": 81207
+  },
+  {
+    "month": "2026-06",
+    "station": "Banqiao",
+    "daily_average": 79416
+  },
+  {
+    "month": "2026-06",
+    "station": "Nangang Exhibition Center",
+    "daily_average": 74399
+  },
+  {
+    "month": "2026-06",
+    "station": "Xinpu",
+    "daily_average": 72817
+  },
+  {
+    "month": "2026-06",
+    "station": "Songjiang Nanjing",
+    "daily_average": 72401
+  },
+  {
+    "month": "2026-07",
+    "station": "Taipei Main Station",
+    "daily_average": 300917
+  },
+  {
+    "month": "2026-07",
+    "station": "Ximen",
+    "daily_average": 131339
+  },
+  {
+    "month": "2026-07",
+    "station": "Taipei City Hall",
+    "daily_average": 122683
+  },
+  {
+    "month": "2026-07",
+    "station": "Zhongshan",
+    "daily_average": 102849
+  },
+  {
+    "month": "2026-07",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 86724
+  },
+  {
+    "month": "2026-07",
+    "station": "Banqiao",
+    "daily_average": 80571
+  },
+  {
+    "month": "2026-07",
+    "station": "Nanjing Fuxing",
+    "daily_average": 80053
+  },
+  {
+    "month": "2026-07",
+    "station": "Taipei 101/World Trade Center",
+    "daily_average": 73214
+  },
+  {
+    "month": "2026-07",
+    "station": "Xinpu",
+    "daily_average": 70885
+  },
+  {
+    "month": "2026-07",
+    "station": "Songjiang Nanjing",
+    "daily_average": 70334
+  },
+  {
+    "month": "2026-08",
+    "station": "Taipei Main Station",
+    "daily_average": 309851
+  },
+  {
+    "month": "2026-08",
+    "station": "Ximen",
+    "daily_average": 138696
+  },
+  {
+    "month": "2026-08",
+    "station": "Taipei City Hall",
+    "daily_average": 128457
+  },
+  {
+    "month": "2026-08",
+    "station": "Zhongshan",
+    "daily_average": 109557
+  },
+  {
+    "month": "2026-08",
+    "station": "Zhongxiao Fuxing",
+    "daily_average": 89771
+  },
+  {
+    "month": "2026-08",
+    "station": "Banqiao",
+    "daily_average": 83232
+  },
+  {
+    "month": "2026-08",
+    "station": "Nanjing Fuxing",
+    "daily_average": 81426
+  },
+  {
+    "month": "2026-08",
+    "station": "Nangang Exhibition Center",
+    "daily_average": 73395
+  },
+  {
+    "month": "2026-08",
+    "station": "Xinpu",
+    "daily_average": 71688
+  },
+  {
+    "month": "2026-08",
+    "station": "Sun Yat-Sen Memorial Hall",
+    "daily_average": 71013
+  }
+]

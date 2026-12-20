@@ -1,0 +1,58 @@
+name: Sync official Taipei Metro OD to Supabase
+
+on:
+  schedule:
+    # 10:40 Taiwan time on the 20th of each month.
+    - cron: '40 2 20 * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: '首次建置選 bootstrap；之後每月選 update'
+        required: true
+        type: choice
+        default: bootstrap
+        options:
+          - bootstrap
+          - update
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metro-official-od-cloud
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install importer dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Verify cloud secrets
+        shell: bash
+        run: |
+          test -n "$SUPABASE_URL" || (echo 'Missing GitHub Secret: SUPABASE_URL' && exit 1)
+          test -n "$SUPABASE_SECRET_KEY" || (echo 'Missing GitHub Secret: SUPABASE_SECRET_KEY' && exit 1)
+
+      - name: Bootstrap complete official archive
+        if: github.event_name == 'workflow_dispatch' && inputs.operation == 'bootstrap'
+        run: python scripts/update_od.py --bootstrap --cloud-required --cloud-checkpoint-every 5
+
+      - name: Incrementally update new official months
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'update')
+        run: python scripts/update_od.py --update --cloud-required --cloud-checkpoint-every 1

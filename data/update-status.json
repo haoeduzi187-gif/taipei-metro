@@ -1,0 +1,8 @@
+{
+  "last_successful_update": null,
+  "last_attempt": null,
+  "latest_ridership": "2026-11",
+  "latest_station": "2026-08",
+  "errors": [],
+  "note": "September–November ridership verified from official HTML tables. Station ODS download not verified in preparation environment. January–August original project data retained pending verification."
+}

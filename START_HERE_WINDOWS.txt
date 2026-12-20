@@ -1,0 +1,15 @@
+METRO PULSE TAIPEI 2.0 - Windows quick start
+
+1. Extract the ZIP completely (do not run from the ZIP preview).
+2. Open the extracted "Taipei Metro" folder.
+3. Double-click IMPORT_OFFICIAL_OD_WINDOWS.bat.
+4. Keep the command window open while Python packages and official monthly OD CSV files are downloaded.
+5. If double-click still does not open a window, click the folder address bar, type cmd, press Enter, then run:
+   IMPORT_OFFICIAL_OD_WINDOWS.bat
+6. If an error appears, leave the window open and send a screenshot.
+
+Python 3.10 or newer is required. If Python is missing, install it from:
+https://www.python.org/downloads/windows/
+During installation, enable "Add python.exe to PATH".
+
+The importer downloads the official Taipei Metro OD CSV index and the monthly CSV files linked by that index. It does not use a realtime API.

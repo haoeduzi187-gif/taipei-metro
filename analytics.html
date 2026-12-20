@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>METRO PULSE TAIPEI</title>
+
+    <!-- Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="main">
+    <nav style="padding:14px 5%;background:#173c38;color:white;font:600 14px system-ui;display:flex;gap:24px;align-items:center"><a href="./index.html" style="color:white;text-decoration:none">← METRO PULSE | 旅遊探索</a><span style="opacity:.75">捷運數據 Analytics</span></nav>
+
+    <!-- =========================
+         標題頁
+         ========================= -->
+
+    <header class="dashboardHeader">
+        <div class="headerContent">
+
+            <h1>METRO PULSE TAIPEI</h1>
+
+            <p class="subtitle">
+                Taipei MRT Ridership & Revenue Dashboard
+            </p>
+
+            <p class="dateRange">
+                Loading data range…
+            </p>
+
+        </div>
+    </header>
+    <section class="syncStatus" aria-live="polite">
+        <strong>MONTHLY DATA SYNC</strong>
+        <span id="syncInfo">Loading data status…</span>
+        <a href="https://www.metro.taipei/cp.aspx?n=FF31501BEBDD0136" target="_blank" rel="noopener noreferrer">Official source ↗</a>
+        <small id="syncNote">Published monthly statistics, not real-time. Revenue is archived because the source does not publish it.</small>
+    </section>
+
+
+    <!-- =========================
+         簡介
+         ========================= -->
+
+    <section class="introSection">
+
+        <div class="introHeading">
+            <span class="introLabel">Taipei's Metro Pulse</span>
+            <h2>Introduction</h2>
+        </div>
+
+        <p class="introDescription">
+            METRO PULSE TAIPEI is an interactive data visualization dashboard
+            that explores key data points of Taipei Metro, including ridership,
+            passenger revenue (archived), and station activities.
+
+            By integrating monthly ridership trends, revenue comparisons,
+            station rankings, and heatmaps, this project elucidates the temporal
+            and spatial variations in passenger activity.
+
+            The objective is to transform public transportation data into
+            comprehensible visual insights that facilitate citizen comprehension
+            of the information.
+        </p>
+
+        <div class="introTopics">
+
+            <div class="introTopic">
+                <span>01</span>
+                <strong>Ridership</strong>
+                <small>Monthly passenger trends</small>
+            </div>
+
+            <div class="introTopic">
+                <span>02</span>
+                <strong>Revenue</strong>
+                <small>Archived passenger revenue</small>
+            </div>
+
+            <div class="introTopic">
+                <span>03</span>
+                <strong>Stations</strong>
+                <small>Rankings and heatmaps</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         表格一、二
+         乘客數量以及收益圖
+         ========================= -->
+
+    <div class="chartContainer">
+        <div id="mainChart"></div>
+        <div id="rightUpChart"></div>
+    </div>
+
+    <!-- =========================
+         表格三
+         人數對收益關係圖
+         ========================= -->
+
+    <div class="scatterSection">
+        <div id="scatterChart"></div>
+    </div>
+
+    <!-- =========================
+         表格四
+         各月份前十名車站圖
+         ========================= -->
+
+    <div class="rankingSection">
+
+        <select id="monthSelect" aria-label="Station statistics month"></select>
+
+        <div id="rankingChart"></div>
+
+    </div>
+
+    <!-- =========================
+         表格五
+         熱力圖
+         ========================= -->
+
+    <div class="heatmapSection">
+
+        <div id="heatmapChart"></div>
+
+        <p class="heatmapHint">
+            <strong>Hint:</strong>
+            Darker colors indicate higher daily average ridership.
+            Empty cells indicate a station was not in the Top 10 or station data is unavailable; they do not mean zero passengers.
+        </p>
+
+    </div>
+
+
+    <!-- 其他資訊 -->
+    <section class="projectInfo">
+
+        <h2>Project Information</h2>
+        
+
+        <!-- 關於我們 -->
+        <details class="infoItem">
+            <summary>About Us</summary>
+
+            <div class="infoContent">
+                <p>
+                    Designed by Shawn in National Taipei University of Technology.
+                </p>
+            </div>
+        </details>
+
+        <!-- 參考資料 -->
+        <details class="infoItem">
+            <summary>References</summary>
+
+            <div class="infoContent">
+                <p>
+                    <a href="https://www.metro.taipei/cp.aspx?n=FF31501BEBDD0136" target="_blank" rel="noopener noreferrer">
+                        Official monthly system and station ridership
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://buttaiwan.github.io/trtcvol/#202607" target="_blank" rel="noopener noreferrer">
+                        Original project reference (archive)
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://data.taipei/dataset/detail?id=a0183350-7951-4f4b-993d-0e8ebae04b4c&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+                        Original project revenue reference (archive)
+                    </a>
+                </p>
+            </div>
+        </details>
+
+        <!-- 問答 -->
+        <details class="infoItem">
+            <summary>FAQ</summary>
+
+            <div class="infoContent">
+
+                <p><strong>Q1. Where does the data come from?</strong></p>
+                <p>
+                    The monthly updater uses only the official Taipei Metro ridership page. Original project values are retained until verified; revenue is archived.
+                </p>
+
+                <p><strong>Q2. Why are some heatmap cells empty?</strong></p>
+                <p>
+                    Blank cells indicate a station was not in the top ten or station data is unavailable for that month; they do not mean zero passengers.
+                </p>
+
+                <p><strong>Q3. Is this real-time data?</strong></p>
+                <p>
+                    No. The dashboard reads published monthly statistics. The updater checks the official site on the 20th of each month. Revenue remains archived.
+                </p>
+
+            </div>
+        </details>
+
+        <!-- 聯絡我們 -->
+        <details class="infoItem">
+            <summary>Contact us</summary>
+            <div class="infoContent">
+                <p style="white-space: nowrap;">
+                    <strong>Email : </strong>t112360102@ntut.org.tw
+                </p>
+
+                <p style="white-space: nowrap;">
+                    <strong>Tel / Fax : </strong>02 - 27712171
+                </p>
+
+                <p style="white-space: nowrap;">
+                    <strong>Address : </strong>No. 1, Sec. 3, Zhongxiao E. Rd., Daan Dist., Taipei City, Taiwan (R.O.C.)
+                </p>
+                
+            </div>
+        </details>
+
+    </section>
+
+
+    <!-- 主程式 -->
+    <script type="text/javascript">
+        function json(path, callback) {
+            $.ajax({url:path, dataType:"json", cache:false}).done(callback).fail(function(){
+                document.getElementById("syncNote").textContent = "Unable to load local data. Use Live Server and reload the page.";
+            });
+        }
+        function rangeLabel(rows) {
+            return rows.length ? rows[0].month + " – " + rows[rows.length-1].month : "No published data";
+        }
+        json("data/update-status.json", function(meta){
+            document.getElementById("syncInfo").textContent = "System: " + (meta.latest_ridership || "—") + " | Stations: " + (meta.latest_station || "—") + " | Revenue: 2026-01 – 2026-08 (archive)";
+            document.getElementById("syncNote").textContent = (meta.last_attempt ? "Last check: " + new Date(meta.last_attempt).toLocaleString("en-GB", {timeZone:"Asia/Taipei"}) + " (Taipei). " : "Initial snapshot. ") + (meta.errors && meta.errors.length ? "Some downloads failed; previous valid data retained. " : "") + (meta.note ? meta.note + " " : "") + "Monthly statistics, not real-time.";
+        });
+        window.addEventListener("resize", function(){
+            ["mainChart","rightUpChart","scatterChart","rankingChart","heatmapChart"].forEach(function(id){
+                var chart=echarts.getInstanceByDom(document.getElementById(id)); if(chart) chart.resize();
+            });
+        });
+
+        
+        json("data/monthly.json", function (data) {
+
+            /*=========================
+            圖1 : 乘客人數圖表
+            =========================*/
+            // 建立儲存月份和人次的陣列
+            document.querySelector(".dateRange").textContent = rangeLabel(data);
+            var months = [];
+            var passengers = [];
+            var revenue = [];
+
+            // 將 JSON 資料分別放入陣列
+            for (var i = 0; i < data.length; i++) {
+                months.push(data[i].month);
+                passengers.push(data[i].passengers);
+                revenue.push(data[i].revenue_thousand_twd);
+            }
+
+            // 找到 HTML 中的圖表
+            var chart = echarts.init(
+                document.getElementById("mainChart")
+            );
+
+            // 圖表設定
+            var option = {
+                dataZoom: [{type:"inside",startValue:months[Math.max(0,months.length-24)]},{type:"slider",startValue:months[Math.max(0,months.length-24)],bottom:5,height:18}],
+                title: {
+                    text: "Taipei Metro Monthly Ridership",
+                    subtext: rangeLabel(data),
+                    left: "center"
+                },
+
+                // 設定繪圖區域
+                grid: {
+                    left: "12%",
+                    right: "8%",
+                    top: 90,
+                    bottom: 65,
+                    containLabel: true
+                },
+
+                // 游標顯示詳細資料
+                tooltip: {
+                    trigger: "axis"
+                },
+
+                //設定x軸名稱
+                xAxis: {
+                    type: "category",
+                    data: months, axisLabel: {interval:0, rotate:35}
+                },
+
+                // y軸名稱及參數
+                yAxis: {
+                    type: "value",
+                    name: "Persons(M)",
+
+                    scale: true,
+
+                    axisLabel: {
+                        formatter: function (value) {
+                            return (value / 1000000).toFixed(0);
+                        }
+                    },
+
+                    splitLine: {
+                        lineStyle: {
+                            color: "#D9D9D9",
+                            type: "dashed",
+                            width: 1
+                        }
+                    }
+                },
+
+                series: [{
+                    name: "Total",
+                    type: "line",
+                    data: passengers,
+                    smooth: true
+                }]
+            };
+
+            // 顯示圖表
+            chart.setOption(option);
+
+            
+            /*=========================
+            圖2 : 收益圖
+            =========================*/
+            var revenueChart = echarts.init(
+                document.getElementById("rightUpChart")
+            );
+
+            var revenueRows = data.filter(function(row){return Number.isFinite(row.revenue_thousand_twd);});
+            var revenueOption = {
+                title: {
+                    text: "Taipei Metro Revenue (Archive)",
+                    subtext: "Original project data · Jan–Aug 2026"
+                },
+
+                tooltip: {
+                    trigger: "axis"
+                },
+
+                xAxis: {
+                    type: "category",
+                    data: revenueRows.map(function(row){return row.month;}), axisLabel: {interval:0, rotate:35}
+                },
+
+                yAxis: {
+                    type: "value",
+                    name: "Revenue (NT$ Billion)",
+
+                    min: 0,
+
+                    axisLabel: {
+                        formatter: function (value) {
+                            return (value / 1000000).toFixed(1);
+                        }
+                    },
+
+                    splitLine: {
+                        lineStyle: {
+                            color: "#D9D9D9",
+                            type: "dashed",
+                            width: 1
+                        }
+                    }
+                },
+
+                series: [{
+                    name: "revenue",
+                    type: "bar",
+                    data: revenueRows.map(function(row){return row.revenue_thousand_twd;}),
+                    itemStyle: {
+                        color: "#D89C4D"
+                    }
+                }]
+            };
+
+            revenueChart.setOption(revenueOption);
+
+        });
+
+        /*=========================
+        圖3 : 乘客數量對收益線性圖
+        =========================*/
+        json("data/monthly.json", function (data) {
+
+            // 讀取資料
+            data = data.filter(function(row){return Number.isFinite(row.revenue_thousand_twd) && Number.isFinite(row.passengers);});
+            var scatterData = [];
+
+            for (var i = 0; i < data.length; i++) {
+                scatterData.push({
+                    name: data[i].month,
+                    value: [
+                        data[i].passengers,
+                        data[i].revenue_thousand_twd
+                    ]
+                });
+            }
+
+            // 累加線性迴歸所需數值
+            var n = scatterData.length;
+            var sumX = 0;
+            var sumY = 0;
+            var sumXY = 0;
+            var sumX2 = 0;
+            var sumY2 = 0;
+
+            scatterData.forEach(function (item) {
+                var x = item.value[0];
+                var y = item.value[1];
+
+                sumX += x;
+                sumY += y;
+                sumXY += x * y;
+                sumX2 += x * x;
+                sumY2 += y * y;
+            });
+
+            var denominator = n * sumX2 - sumX * sumX; 
+            var slope;
+
+            if (denominator !== 0) {
+                slope = (n * sumXY - sumX * sumY) / denominator;
+            } else {
+                slope = 0;
+            }
+
+            var slopeText;
+            if(denominator === 0){
+                slopeText = "N/A"
+            }else{
+                slopeText = "slope = " + slope.toFixed(4);
+            }
+
+            var intercept = (sumY - slope * sumX) / n;
+
+            // 找最大最小值
+            var xValues = scatterData.map(function (item) {
+                return item.value[0];
+            });
+
+            var minX = Math.min(...xValues);
+            var maxX = Math.max(...xValues);
+
+            // 計算趨勢線的兩個端點
+            var trendData = [
+                [minX, slope * minX + intercept],
+                [maxX, slope * maxX + intercept]
+            ];
+
+            // 計算相關係數
+            var numerator = n * sumXY - sumX * sumY;
+
+            var denominatorR = Math.sqrt(
+                (n * sumX2 - sumX * sumX) *
+                (n * sumY2 - sumY * sumY)
+            );
+
+            
+            var correlation;
+            if (denominatorR !== 0) {
+                correlation = numerator / denominatorR;
+            } else {
+                correlation = null;
+            }
+
+
+            var correlationText;
+            if (correlation === null) {
+                correlationText = "r = N/A";
+            } else {
+                correlationText = "r = " + correlation.toFixed(4);
+            }
+
+            // 表格初始化
+            var scatterChart = echarts.init(
+                document.getElementById("scatterChart")
+            );
+
+            var scatterOption = {
+                legend: {
+                    data: ["Monthly Data", "Trend Line"],
+                    top: 80,
+                    left: "center"
+                },
+
+                title: {
+                    text: "Ridership vs. Revenue",
+                    subtext: "Archived revenue · " + rangeLabel(data),
+                    left: "center",
+                    top: 20
+                },
+
+                graphic: [{
+                    type: "text",
+                    right: 85,
+                    top: 85,
+                    style: {
+                        text: correlationText,
+                        fill: "#0D9488",
+                        font: "bold 15px Arial"
+                    }
+                },
+                {
+                    type: "text",
+                    right: 85,
+                    top: 105,
+                    style: {
+                        text: slopeText,
+                        fill: "#0D9488",
+                        font: "bold 15px Arial"
+                    }
+                }],
+
+                grid: {
+                    left: 100,
+                    right: 80,
+                    top: 130,
+                    bottom: 95,
+                    containLabel: true
+                },
+
+                tooltip: {
+                    trigger: "item",
+                    formatter: function (params) {
+
+                        var passengers = params.value[0];
+                        var revenue = params.value[1];
+
+                        return (
+                            "<b>" + params.name + "</b><br>" +
+                            "Ridership: " +
+                            passengers.toLocaleString("en-US") +
+                            " passengers<br>" +
+                            "Revenue: NT$ " +
+                            (revenue / 1000000).toFixed(3) +
+                            " billion"
+                        );
+                    }
+                },
+
+                xAxis: {
+                    type: "value",
+                    name: "Ridership (M)",
+                    nameLocation: "middle",
+                    nameGap: 35,
+
+                    scale: true,
+
+                    axisLabel: {
+                        formatter: function (value) {
+                            return (value / 1000000).toFixed(0);
+                        }
+                    },
+
+                    splitLine: {
+                        lineStyle: {
+                            color: "#E0E0E0",
+                            type: "dashed"
+                        }
+                    }
+                },
+
+                yAxis: {
+                    type: "value",
+                    name: "Revenue (NT$ Billion)",
+
+                    scale: true,
+
+                    axisLabel: {
+                        formatter: function (value) {
+                            return (value / 1000000).toFixed(1);
+                        }
+                    },
+
+                    splitLine: {
+                        lineStyle: {
+                            color: "#E0E0E0",
+                            type: "dashed"
+                        }
+                    }
+                },
+
+                series: [
+                    {
+                        name: "Monthly Data",
+                        type: "scatter",
+                        data: scatterData,
+
+                        symbolSize: 18,
+
+                        itemStyle: {
+                            color: "#0D9488",
+                            opacity: 0.85
+                        },
+
+                        emphasis: {
+                            scale: true,
+                            itemStyle: {
+                                color: "#D89C4D",
+                                borderColor: "#FFFFFF",
+                                borderWidth: 2
+                            }
+                        },    
+                    },
+
+                    // 線性相關線設計
+                    {
+                        name: "Trend Line",
+                        type: "line",
+                        data: trendData,
+
+                        lineStyle: {
+                            color: "#E49A46",
+                            width: 2,
+                            type: "dashed"
+                        },
+                    }
+                ]
+            };
+
+            scatterChart.setOption(scatterOption);
+        });
+
+        /*=========================
+        圖4 : 車站排名圖
+        =========================*/
+        json("data/stations.json", function (data) {
+
+            var monthSelect = document.getElementById("monthSelect");
+            var availableMonths = [...new Set(data.map(function(row){return row.month;}))].sort();
+            availableMonths.forEach(function(month){monthSelect.add(new Option(month,month));});
+            monthSelect.value = availableMonths[availableMonths.length-1];
+            var rankingChart = echarts.init(document.getElementById("rankingChart"));
+
+            function updateRanking() {
+
+                // 初始化車站排行榜圖表，指定顯示的 HTML 位置
+
+
+                var selectedMonth = monthSelect.value;
+
+                // 找到選擇月份的資料
+                var stations = data.filter(function (item) {
+                    return item.month === selectedMonth;
+                });
+
+                var parts = selectedMonth.split("-").map(Number);
+                var days = new Date(parts[0], parts[1], 0).getDate();
+
+                // 計算單月進出車站人數（資料是平均值）
+                stations = stations.map(function (item) {
+                    return {
+                        station: item.station,
+                        total: item.monthly_total != null ? item.monthly_total : Math.round(item.daily_average * days)
+                    };
+                });
+
+                // 十筆資料大小排序
+                stations.sort(function (a, b) {
+                    return b.total - a.total;
+                });
+
+                stations = stations.slice(0, 10);
+
+                var stationNames = [];
+                var stationTotals = [];
+
+                for (var i = 0; i < stations.length; i++) {
+                    stationNames.push(stations[i].station);
+                    stationTotals.push(stations[i].total);
+                }
+
+                // 表格設定
+                var rankingOption = {
+                    title: {
+                        text: "Top 10 MRT Stations by Ridership",
+                        subtext: selectedMonth + " | Monthly entries & exits (estimated if daily averages only)",
+                        left: "center"
+                    },
+
+                    grid: {
+                        left: 200,
+                        right: 60,
+                        top: 100,
+                        bottom: 80,
+                    },
+
+                    tooltip: {
+                        trigger: "axis",
+                        axisPointer: {
+                            type: "shadow"
+                        },
+                        valueFormatter: function (value) {
+                            return Number(value).toLocaleString("en-US") + " entries & exits";
+                        }
+                    },
+
+                    xAxis: {
+                        type: "value",
+                        name: "Ridership (M)",
+                        nameLocation: "middle",
+                        nameGap: 35,
+
+                        axisLabel: {
+                            formatter: function (value) {
+                                return (value / 1000000).toFixed(1);
+                            }
+                        },
+
+                        splitLine: {
+                            lineStyle: {
+                                color: "#D9D9D9",
+                                type: "dashed"
+                            }
+                        }
+                    },
+
+                    yAxis: {
+                        type: "category",
+                        data: stationNames,
+                        inverse: true,
+                        axisLabel: {
+                            fontSize: 12
+                        }
+                    },
+
+                    series: [{
+                        name: "Monthly Ridership",
+                        type: "bar",
+                        data: stationTotals,
+                        barMaxWidth: 25,
+                        itemStyle: {
+                            color: "#0D9488",
+                            borderRadius: [0, 4, 4, 0]
+                        }
+                    }]
+                };
+
+                rankingChart.setOption(rankingOption, true);
+                console.log("選擇月份：", selectedMonth);
+                console.log("符合月份的車站資料：", stations);
+            }
+
+            // 隨選擇改變資料
+            monthSelect.addEventListener("change", updateRanking);
+            updateRanking();
+        });
+
+        /*=========================
+        圖5 : 熱力圖
+        =========================*/
+        json("data/stations.json", function (data) {
+
+            // 月分標籤
+            var heatmapMonths = [...new Set(data.map(function(row){return row.month;}))].sort();
+            // Keep the original Top 10 heatmap even when the source contains all stations.
+            data = heatmapMonths.flatMap(function(month){return data.filter(function(r){return r.month===month;}).sort(function(a,b){return b.daily_average-a.daily_average;}).slice(0,10);});
+
+            var heatmapStations = [];
+
+            data.forEach(function (item) {
+                if (!heatmapStations.includes(item.station)) {
+                    heatmapStations.push(item.station);
+                }
+            });
+
+            var heatmapData = [];
+
+            data.forEach(function (item) {
+
+                var monthIndex =
+                    heatmapMonths.indexOf(item.month);
+
+                var stationIndex =
+                    heatmapStations.indexOf(item.station);
+
+                if (monthIndex !== -1) {
+                    heatmapData.push([
+                        monthIndex,
+                        stationIndex,
+                        item.daily_average
+                    ]);
+                }
+            });
+
+            document.getElementById("heatmapChart").style.height = Math.max(650, heatmapStations.length*25+220)+"px";
+            document.getElementById("heatmapChart").style.minWidth = Math.max(850, heatmapMonths.length*65+310)+"px";
+            var heatmapChart = echarts.init(
+                document.getElementById("heatmapChart")
+            );
+
+            // 圖表參數設定
+            var heatmapOption = {
+
+                title: {
+                    text: "Station Ridership Heatmap",
+                    subtext: "Top 10 per month | Daily Average Entries & Exits",
+                    left: "center",
+                    top: 20
+                },
+
+                tooltip: {
+                    position: "top",
+                    formatter: function (params) {
+
+                        var month =
+                            heatmapMonths[params.value[0]];
+
+                        var station =
+                            heatmapStations[params.value[1]];
+
+                        var passengers =
+                            params.value[2];
+
+                        return station + "<br>" +
+                            month + "<br>" +
+                            passengers.toLocaleString("en-US") +
+                            " daily entries & exits";
+                    }
+                },
+
+                grid: {
+                    left: 220,
+                    right: 90,
+                    top: 110,
+                    bottom: 105
+                },
+
+                xAxis: {
+                    type: "category",
+                    data: heatmapMonths, axisLabel: {interval:0, rotate:35},
+                    splitArea: {
+                        show: true
+                    }
+                },
+
+                yAxis: {
+                    type: "category",
+                    data: heatmapStations,
+                    inverse: true,
+                    axisLabel: {
+                        fontSize: 11,
+                        width: 190,
+                    },
+                    splitArea: {
+                        show: true
+                    }
+                },
+
+                visualMap: {
+                    show: false,
+                    min: 0,
+                    max: Math.max(1,...data.map(function(r){return r.daily_average;})),
+
+                    inRange: {
+                        color: [
+                            "#E0F2F1",
+                            "#80CBC4",
+                            "#26A69A",
+                            "#00695C"
+                        ]
+                    }
+                },
+
+                series: [{
+                    name: "Daily Average Ridership",
+                    type: "heatmap",
+                    data: heatmapData,
+
+                    emphasis: {
+                        itemStyle: {
+                            borderColor: "#333333",
+                            borderWidth: 2
+                        }
+                    }
+                }]
+            };
+
+            heatmapChart.setOption(heatmapOption);
+
+        });
+    </script>
+</body>
+</html>

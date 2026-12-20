@@ -1,0 +1,871 @@
+{
+  "note": "手工策劃的旅遊模板；非官方營業、門票或即時資訊。價格、步行及停留為設計估算；出發前查核。",
+  "destinations": [
+    {
+      "station": "淡水",
+      "area": "北投／淡水",
+      "title": "河岸慢旅",
+      "description": "河岸、夕陽與老街小吃",
+      "tags": [
+        "散步",
+        "自然景觀",
+        "美食",
+        "拍照",
+        "約會"
+      ],
+      "activities": [
+        {
+          "name": "淡水老街",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 180,
+          "walk_minutes": 10
+        },
+        {
+          "name": "淡水河岸步道",
+          "tag": "散步",
+          "minutes": 45,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "金色水岸",
+          "tag": "自然景觀",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "新北投",
+      "area": "北投／淡水",
+      "title": "溫泉街區漫遊",
+      "description": "歷史建築與溫泉街區",
+      "tags": [
+        "文化",
+        "散步",
+        "自然景觀",
+        "拍照",
+        "約會"
+      ],
+      "activities": [
+        {
+          "name": "北投公園",
+          "tag": "散步",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "北投圖書館周邊",
+          "tag": "文化",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "北投溫泉博物館",
+          "tag": "文化",
+          "minutes": 40,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 220,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "關渡",
+      "area": "北投／淡水",
+      "title": "河岸生態散步",
+      "description": "自然景觀與文化探索",
+      "tags": [
+        "自然景觀",
+        "散步",
+        "文化",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "關渡宮",
+          "tag": "文化",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "關渡河岸",
+          "tag": "散步",
+          "minutes": 60,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊小吃",
+          "tag": "美食",
+          "minutes": 35,
+          "cost": 150,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "圓山",
+      "area": "台北市中心",
+      "title": "花博城市小旅行",
+      "description": "公園、文化與市集空間",
+      "tags": [
+        "散步",
+        "文化",
+        "美食",
+        "拍照",
+        "藝文"
+      ],
+      "activities": [
+        {
+          "name": "花博公園",
+          "tag": "散步",
+          "minutes": 45,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "台北市立美術館",
+          "tag": "藝文",
+          "minutes": 75,
+          "cost": 100,
+          "walk_minutes": 10
+        },
+        {
+          "name": "圓山周邊餐飲",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 220,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "劍潭",
+      "area": "台北市中心",
+      "title": "士林美食探險",
+      "description": "夜市街區與特色餐飲",
+      "tags": [
+        "美食",
+        "購物",
+        "散步",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "士林夜市",
+          "tag": "美食",
+          "minutes": 80,
+          "cost": 350,
+          "walk_minutes": 10
+        },
+        {
+          "name": "士林街區",
+          "tag": "購物",
+          "minutes": 40,
+          "cost": 150,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "中山",
+      "area": "台北市中心",
+      "title": "巷弄咖啡約會",
+      "description": "選物、街區與咖啡文化",
+      "tags": [
+        "咖啡廳",
+        "購物",
+        "約會",
+        "散步",
+        "美食",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "心中山線形公園",
+          "tag": "散步",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "赤峰街",
+          "tag": "購物",
+          "minutes": 45,
+          "cost": 150,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 350,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "西門",
+      "area": "台北市中心",
+      "title": "街頭文化探索",
+      "description": "電影街區、潮流與小吃",
+      "tags": [
+        "購物",
+        "美食",
+        "文化",
+        "拍照",
+        "約會"
+      ],
+      "activities": [
+        {
+          "name": "西門紅樓周邊",
+          "tag": "文化",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "西門町徒步區",
+          "tag": "購物",
+          "minutes": 50,
+          "cost": 200,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊小吃",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 250,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "東門",
+      "area": "台北市中心",
+      "title": "永康街風格漫步",
+      "description": "特色街區與美食咖啡",
+      "tags": [
+        "美食",
+        "咖啡廳",
+        "散步",
+        "約會",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "永康街",
+          "tag": "散步",
+          "minutes": 45,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 350,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "大安森林公園",
+      "area": "台北市中心",
+      "title": "城市綠意小旅行",
+      "description": "公園散步與放鬆",
+      "tags": [
+        "自然景觀",
+        "散步",
+        "拍照",
+        "約會",
+        "親子"
+      ],
+      "activities": [
+        {
+          "name": "大安森林公園",
+          "tag": "自然景觀",
+          "minutes": 70,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "公園步道",
+          "tag": "散步",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 50,
+          "cost": 220,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "台北101/世貿",
+      "area": "信義／東區",
+      "title": "城市天際線",
+      "description": "地標、商圈與城市景觀",
+      "tags": [
+        "購物",
+        "拍照",
+        "美食",
+        "約會",
+        "散步"
+      ],
+      "activities": [
+        {
+          "name": "台北101外部廣場",
+          "tag": "拍照",
+          "minutes": 30,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "信義商圈",
+          "tag": "購物",
+          "minutes": 60,
+          "cost": 300,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 400,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "市政府",
+      "area": "信義／東區",
+      "title": "信義城市約會",
+      "description": "百貨、餐飲與街區",
+      "tags": [
+        "購物",
+        "美食",
+        "約會",
+        "咖啡廳",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "信義商圈",
+          "tag": "購物",
+          "minutes": 60,
+          "cost": 300,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 50,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 400,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "象山",
+      "area": "信義／東區",
+      "title": "城市山景探索",
+      "description": "步道與城市景觀",
+      "tags": [
+        "自然景觀",
+        "散步",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "象山步道",
+          "tag": "自然景觀",
+          "minutes": 90,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "象山公園",
+          "tag": "散步",
+          "minutes": 30,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 220,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "松山",
+      "area": "信義／東區",
+      "title": "松山夜市文化",
+      "description": "廟宇、河岸與美食",
+      "tags": [
+        "美食",
+        "文化",
+        "散步",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "松山慈祐宮",
+          "tag": "文化",
+          "minutes": 30,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "饒河街觀光夜市",
+          "tag": "美食",
+          "minutes": 75,
+          "cost": 350,
+          "walk_minutes": 10
+        },
+        {
+          "name": "彩虹橋周邊",
+          "tag": "散步",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "龍山寺",
+      "area": "台北市中心",
+      "title": "艋舺文化散步",
+      "description": "歷史街區與小吃",
+      "tags": [
+        "文化",
+        "美食",
+        "散步",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "龍山寺",
+          "tag": "文化",
+          "minutes": 40,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "剝皮寮歷史街區",
+          "tag": "文化",
+          "minutes": 45,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊小吃",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 200,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "動物園",
+      "area": "其他捷運沿線",
+      "title": "親子自然探索",
+      "description": "動物與戶外活動",
+      "tags": [
+        "親子",
+        "自然景觀",
+        "散步",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "臺北市立動物園",
+          "tag": "親子",
+          "minutes": 150,
+          "cost": 150,
+          "walk_minutes": 10
+        },
+        {
+          "name": "園區餐飲",
+          "tag": "美食",
+          "minutes": 40,
+          "cost": 200,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "台北車站",
+      "area": "台北市中心",
+      "title": "車站地下街漫遊",
+      "description": "室內購物與餐飲",
+      "tags": [
+        "購物",
+        "美食",
+        "散步"
+      ],
+      "activities": [
+        {
+          "name": "台北地下街",
+          "tag": "購物",
+          "minutes": 60,
+          "cost": 200,
+          "walk_minutes": 10
+        },
+        {
+          "name": "車站周邊餐飲",
+          "tag": "美食",
+          "minutes": 50,
+          "cost": 250,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "板橋",
+      "area": "板橋／新北市",
+      "title": "板橋城市散策",
+      "description": "站前商圈與休閒",
+      "tags": [
+        "購物",
+        "美食",
+        "咖啡廳",
+        "散步",
+        "約會"
+      ],
+      "activities": [
+        {
+          "name": "板橋車站商圈",
+          "tag": "購物",
+          "minutes": 50,
+          "cost": 200,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 300,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "國父紀念館",
+      "area": "信義／東區",
+      "title": "文化與綠地漫遊",
+      "description": "廣場、公園與設計街區",
+      "tags": [
+        "文化",
+        "藝文",
+        "散步",
+        "拍照",
+        "咖啡廳"
+      ],
+      "activities": [
+        {
+          "name": "國父紀念館外圍",
+          "tag": "文化",
+          "minutes": 40,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "松山文創園區",
+          "tag": "藝文",
+          "minutes": 70,
+          "cost": 100,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 50,
+          "cost": 250,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "忠孝復興",
+      "area": "信義／東區",
+      "title": "東區巷弄約會",
+      "description": "巷弄、咖啡與購物",
+      "tags": [
+        "購物",
+        "咖啡廳",
+        "美食",
+        "約會",
+        "散步"
+      ],
+      "activities": [
+        {
+          "name": "東區街區",
+          "tag": "購物",
+          "minutes": 55,
+          "cost": 200,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 350,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "忠孝新生",
+      "area": "台北市中心",
+      "title": "創意藝文散步",
+      "description": "展演空間與文創",
+      "tags": [
+        "藝文",
+        "文化",
+        "咖啡廳",
+        "散步",
+        "拍照"
+      ],
+      "activities": [
+        {
+          "name": "華山1914文化創意產業園區",
+          "tag": "藝文",
+          "minutes": 75,
+          "cost": 100,
+          "walk_minutes": 10
+        },
+        {
+          "name": "園區周邊",
+          "tag": "散步",
+          "minutes": 30,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 50,
+          "cost": 250,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "南京復興",
+      "area": "台北市中心",
+      "title": "街區午後休息",
+      "description": "餐飲與咖啡",
+      "tags": [
+        "咖啡廳",
+        "美食",
+        "散步",
+        "約會"
+      ],
+      "activities": [
+        {
+          "name": "南京復興周邊街區",
+          "tag": "散步",
+          "minutes": 30,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 350,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "松江南京",
+      "area": "台北市中心",
+      "title": "市中心日常探索",
+      "description": "街區與餐飲",
+      "tags": [
+        "美食",
+        "咖啡廳",
+        "散步"
+      ],
+      "activities": [
+        {
+          "name": "松江南京周邊街區",
+          "tag": "散步",
+          "minutes": 35,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 300,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "新埔",
+      "area": "板橋／新北市",
+      "title": "新埔生活散步",
+      "description": "在地街區與餐飲",
+      "tags": [
+        "美食",
+        "咖啡廳",
+        "散步"
+      ],
+      "activities": [
+        {
+          "name": "新埔周邊街區",
+          "tag": "散步",
+          "minutes": 30,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 250,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 50,
+          "cost": 200,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    },
+    {
+      "station": "南港展覽館",
+      "area": "其他捷運沿線",
+      "title": "東側城市散步",
+      "description": "展館周邊與餐飲",
+      "tags": [
+        "散步",
+        "美食",
+        "咖啡廳"
+      ],
+      "activities": [
+        {
+          "name": "南港展覽館周邊",
+          "tag": "散步",
+          "minutes": 40,
+          "cost": 0,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊餐飲",
+          "tag": "美食",
+          "minutes": 60,
+          "cost": 300,
+          "walk_minutes": 10
+        },
+        {
+          "name": "周邊咖啡廳",
+          "tag": "咖啡廳",
+          "minutes": 50,
+          "cost": 230,
+          "walk_minutes": 10
+        }
+      ],
+      "group_note": "多人同行請先確認座位、場地與營業時間"
+    }
+  ]
+}

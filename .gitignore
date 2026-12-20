@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+_site/
+.cache/od/
+*.part
+.env
+.env.*
+!.env.example
+.od-state/*
+!.od-state/.gitkeep
+data/od-profiles.json.gz
+data/od-status.json
+data/od-backtest.json
+
+# Local files
+.cache/
+.vscode/
+.od-state/
+/Taipei Metro/
