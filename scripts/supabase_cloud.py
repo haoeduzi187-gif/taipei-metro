@@ -74,6 +74,10 @@ class SupabaseCloud:
             response = self.session.get(self._storage_url(name), timeout=(20, 120))
             if response.status_code == 404:
                 continue
+            if response.status_code == 400:
+                error_text = response.text.lower()
+                if "not found" in error_text or "nosuchkey" in error_text:
+                    continue
             response.raise_for_status()
             path.write_bytes(response.content)
             restored.append(name)
