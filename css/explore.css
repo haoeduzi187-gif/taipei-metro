@@ -124,3 +124,91 @@
         padding: 14px;
     }
 }
+/* ===== 修正日期及時間欄位對齊 ===== */
+
+.settings {
+    align-items: start;
+}
+
+.settings > label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+}
+
+/* 統一所有輸入框尺寸 */
+.settings select,
+.settings input[type="date"],
+.settings input[type="time"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-inline-size: 0;
+    max-width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 8px 10px;
+}
+
+/* 統一規劃方式按鈕高度 */
+.settings .time-mode-toggle {
+    height: 44px;
+}
+
+/* 統一欄位說明文字間距 */
+.settings .field-hint {
+    margin-top: 0;
+    line-height: 1.4;
+}
+
+/* 抵達資訊橫跨整列 */
+.settings .arrival-preview {
+    grid-column: 1 / -1;
+}
+
+/* 修正 Safari 日期及時間輸入框 */
+.settings input[type="date"],
+.settings input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.settings input::-webkit-date-and-time-value {
+    min-width: 0;
+    text-align: left;
+}
+
+/* ===== 手機版修正 ===== */
+
+@media (max-width: 560px) {
+
+    .settings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 10px;
+        padding: 14px;
+    }
+
+    .settings select,
+    .settings input[type="date"],
+    .settings input[type="time"] {
+        font-size: 16px;
+        padding: 8px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .settings .time-mode-field,
+    .settings .arrival-preview {
+        grid-column: 1 / -1;
+    }
+}
+
+/* 極窄手機避免欄位重疊 */
+@media (max-width: 360px) {
+    .settings {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
