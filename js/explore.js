@@ -9,7 +9,36 @@ const questions=[{label:'DESTINATION',title:'今天想去哪裡？',sub:'選擇�
 function showPage(page){currentPage=page;$('intro').hidden=page!=='wizard';$('wizard').hidden=page!=='wizard';$('results').hidden=page!=='results';$('saved').hidden=page!=='saved';$('navExplore').classList.toggle('nav-active',page!=='saved');$('navSaved').classList.toggle('nav-active',page==='saved');}
 function renderQuestion(){const q=questions[step];$('stepLabel').textContent=String(step+1).padStart(2,'0')+' / '+q.label;$('stepCount').textContent=(step+1)+' / 5';$('questionTitle').textContent=q.title;$('questionSub').textContent=q.sub;$('progressFill').style.width=(step+1)*20+'%';$('backBtn').disabled=step===0;$('nextBtn').textContent=step===4?'探索我的下一站 →':'下一步 →';$('questionError').textContent='';if(q.key==='budget'){$('questionBody').innerHTML=`<div class="range-value" id="budgetValue">${money(p.budget)}</div><input id="budgetRange" type="range" min="100" max="5000" step="50" value="${p.budget}" aria-label="每人預算"><div class="range-labels"><span>NT$100</span><span>NT$5,000</span></div><div class="budget-presets">${[300,500,800,1500,2500].map(x=>`<button class="secondary" data-budget="${x}" aria-pressed="${p.budget===x}">${money(x)}</button>`).join('')}</div>`;$('budgetRange').oninput=e=>{p.budget=+e.target.value;$('budgetValue').textContent=money(p.budget);document.querySelectorAll('[data-budget]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.budget===p.budget)));};document.querySelectorAll('[data-budget]').forEach(b=>b.onclick=()=>{p.budget=+b.dataset.budget;renderQuestion()});return;}
 $('questionBody').innerHTML=`<div class="options">${q.options.map(([v,i,d])=>{let active=q.key==='activities'?p.activities.includes(v):p[q.key]===v;return `<button class="option" data-option="${esc(v)}" aria-pressed="${active}"><span class="emoji">${i}</span><span><strong>${esc(q.key==='duration'?d:q.key==='people'?(v===6?'6 人以上':v+' 人'):v)}</strong><small>${esc(q.key==='duration'?'抵達後停留':d)}</small></span><span class="tick">${active?'✓':''}</span></button>`}).join('')}</div>`;document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{const v=['duration','people'].includes(q.key)?+b.dataset.option:b.dataset.option;if(q.key==='activities'){p.activities=p.activities.includes(v)?p.activities.filter(x=>x!==v):[...p.activities,v]}else p[q.key]=v;renderQuestion()});}
-function fillSettings(){const options=[...net.stations].sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));$('origin').innerHTML=options.map(n=>`<option value="${esc(n.id)}">${esc(n.name)} · ${n.lines.join('/')}</option>`).join('');p.origin=net.stations.some(n=>n.id===p.origin)?p.origin:'台北車站';$('origin').value=p.origin;$('travelDate').min=localDate();$('travelDate').value=p.travelDate;$('departureTime').value=p.departureTime;$('arrivalTime').value=p.arrivalTime;$('returnTime').value=p.returnTime;for(const id of ['origin','travelDate','returnTime'])$(id).addEventListener('change',e=>{p[id]=e.target.value;refresh()});$('departureTime').addEventListener('change',e=>{if(p.timeMode==='departure'){p.departureTime=e.target.value;refresh()}});$('arrivalTime').addEventListener('change',e=>{if(p.timeMode==='arrival'){p.arrivalTime=e.target.value;refresh()}});$('departureTimeMode').onclick=()=>switchTimeMode('departure');$('arrivalTimeMode').onclick=()=>switchTimeMode('arrival');updateTimeModeUI();}
+function fillSettings(){const stationMap = new Map(
+    net.stations.map(n => [n.id, n])
+);
+
+const lineIcons = {
+    R: '🔴',
+    BL: '🔵',
+    G: '🟢',
+    O: '🟠',
+    BR: '🟤',
+    Y: '🟡'
+};
+
+$('origin').innerHTML = net.lines.map(line => {
+    const options = line.stations
+        .map(id => stationMap.get(id))
+        .filter(Boolean)
+        .map(n => `
+            <option value="${esc(n.id)}">
+                ${esc(n.name)} · ${n.lines.join('/')}
+            </option>
+        `).join('');
+
+    return `
+        <optgroup label="${lineIcons[line.id] || ''} ${esc(line.name)}">
+            ${options}
+        </optgroup>
+    `;
+}).join('');
+p.origin=net.stations.some(n=>n.id===p.origin)?p.origin:'台北車站';$('origin').value=p.origin;$('travelDate').min=localDate();$('travelDate').value=p.travelDate;$('departureTime').value=p.departureTime;$('arrivalTime').value=p.arrivalTime;$('returnTime').value=p.returnTime;for(const id of ['origin','travelDate','returnTime'])$(id).addEventListener('change',e=>{p[id]=e.target.value;refresh()});$('departureTime').addEventListener('change',e=>{if(p.timeMode==='departure'){p.departureTime=e.target.value;refresh()}});$('arrivalTime').addEventListener('change',e=>{if(p.timeMode==='arrival'){p.arrivalTime=e.target.value;refresh()}});$('departureTimeMode').onclick=()=>switchTimeMode('departure');$('arrivalTimeMode').onclick=()=>switchTimeMode('arrival');updateTimeModeUI();}
 function switchTimeMode(next){if(next===p.timeMode)return;const current=results.find(x=>x.station===selected);if(current){if(next==='arrival'){p.arrivalTime=current.arrival.time;p.travelDate=current.arrival.date;}else{p.departureTime=current.departure.time;p.travelDate=current.departure.date;}$('travelDate').value=p.travelDate;}p.timeMode=next;updateTimeModeUI();refresh();}
 function updateTimeModeUI(){$('departureTimeMode').setAttribute('aria-pressed',String(p.timeMode==='departure'));$('arrivalTimeMode').setAttribute('aria-pressed',String(p.timeMode==='arrival'));$('dateLabel').textContent=p.timeMode==='arrival'?'預計抵達日期':'預計出發日期';$('dateHint').textContent=p.timeMode==='arrival'?'此日期為目的地抵達日':'此日期為出發日';$('departureTimeHint').textContent=p.timeMode==='departure'?'你指定的出發時間':'系統依目的地路線反推';$('arrivalTimeHint').textContent=p.timeMode==='arrival'?'你指定的抵達時間':'系統依目的地路線估算';$('departureTime').readOnly=p.timeMode==='arrival';$('arrivalTime').readOnly=p.timeMode==='departure';$('departureTime').classList.toggle('computed-time',p.timeMode==='arrival');$('arrivalTime').classList.toggle('computed-time',p.timeMode==='departure');}
 function weekdayText(date){const p=date.split('-').map(Number);const d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getUTCDay()];}
