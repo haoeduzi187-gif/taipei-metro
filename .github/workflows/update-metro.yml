@@ -1,6 +1,16 @@
 name: Monthly Metro dashboard statistics
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - analytics.html
+      - css/**
+      - data/**
+      - js/**
+      - assets/**
+      - .github/workflows/update-metro.yml
   schedule:
     - cron: '23 1 20 * *'
   workflow_dispatch:
@@ -22,12 +32,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+        if: github.event_name != 'push'
       - name: Update public monthly tables
+        if: github.event_name != 'push'
         run: python scripts/update_data.py
       - name: Publish dashboard statistics
+        if: github.event_name != 'push'
         run: |
           git config user.name 'metro-data-bot'
           git config user.email 'metro-data-bot@users.noreply.github.com'
@@ -40,7 +54,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html analytics.html _site/
-          cp -R css data js _site/
+          cp -R css data js assets _site/
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
